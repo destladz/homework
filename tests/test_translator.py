@@ -14,7 +14,7 @@ class LexerTests(unittest.TestCase):
     def test_dictionary_and_string_tokens(self):
         tokens = Lexer('([ NAME: @"Ada" ])').tokenize()
         self.assertEqual(tokens[0][0], "DICT_START")
-        self.assertEqual(tokens[2][0], "STRING")
+        self.assertEqual(tokens[3][0], "STRING")
         self.assertEqual(tokens[-1][0], "EOF")
 
     def test_comment_is_ignored(self):
