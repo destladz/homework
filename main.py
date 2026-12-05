@@ -1,10 +1,8 @@
-
 import argparse
 import json
 import re
 import sys
 from pathlib import Path
-
 
 class ConfigError(Exception):
     def __init__(self, message, line, column):
@@ -43,7 +41,6 @@ class Lexer:
                 self.advance()
                 continue
 
-            # Однострочный комментарий
             if self.source.startswith("//", self.pos):
                 while (
                     self.pos < len(self.source)
@@ -127,7 +124,6 @@ class Lexer:
                 tokens.append((kind, value, line, col))
                 continue
 
-            # Символы
             symbols = {
                 "{": "LBRACE",
                 "}": "RBRACE",
@@ -298,7 +294,6 @@ class Parser:
             "*": "*"
         }.get(token[1], token[1].lower())
 
-        # Арифметические операции и max
         if op in ("+", "-", "*", "max"):
             a = self.parse_value()
             b = self.parse_value()
@@ -318,7 +313,6 @@ class Parser:
                 return a * b
             return max(a, b)
 
-        # ord()
         if op == "ord":
             value = self.parse_value()
             self.take("RBRACE")
@@ -344,7 +338,6 @@ class Parser:
         )
 
 
-# Преобразование в YAML
 def yaml_scalar(value):
     if isinstance(value, bool):
         return "true" if value else "false"
