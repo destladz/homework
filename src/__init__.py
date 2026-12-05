@@ -1,0 +1,1 @@
+"""Configuration language translator package."""
