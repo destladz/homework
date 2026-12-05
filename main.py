@@ -61,7 +61,6 @@ class Lexer:
                 tokens.append(("DICT_END", "])", line, col))
                 continue
 
-            # Строка
             if self.source.startswith('@"', self.pos):
                 self.advance(2)
                 value = ""
