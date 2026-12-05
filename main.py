@@ -95,7 +95,6 @@ class Lexer:
                 tokens.append(("STRING", value, line, col))
                 continue
 
-            # Числа
             if ch.isdigit() or ch == ".":
                 match = re.match(
                     r"(?:\d*\.\d+|\d+)",
@@ -110,7 +109,6 @@ class Lexer:
                 tokens.append(("NUMBER", value, line, col))
                 continue
 
-            # Имена и ключевые слова
             if ch.isalpha() and ch.isascii():
                 match = re.match(
                     r"[A-Za-z]+",
@@ -178,7 +176,6 @@ class Parser:
         return None
 
     def parse(self):
-        # Объявления констант
         while (
             self.current[0] == "WORD"
             and self.current[1] == "let"
